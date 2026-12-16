@@ -3,13 +3,13 @@ CarMusic OS is a desktop application designed to manage and prepare music for yo
 
 With a clean and intuitive interface, it allows you to:
 
-Manage your music library.
+  - Manage your music library.
 
-Create and organize custom playlists.
+  - Create and organize custom playlists.
 
-Customize your startup introduction and audio.
+  - Customize your startup introduction and audio.
 
-Prepare USB drives for playback in your car.
+  - Prepare USB drives for playback in your car.
 
 Compatibility: Designed and tested with the Pioneer MVH-S100UB.
 
