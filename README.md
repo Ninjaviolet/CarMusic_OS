@@ -1,3 +1,16 @@
 # CarMusic_OS
-CarMusic OS is a desktop app to manage your music library, create playlists, customize your startup intro, and prepare USB drives for your car. Built with Python and PySide6.
-Anddddddddd
+CarMusic OS is a desktop application designed to manage and prepare music for your car.
+
+With a clean and intuitive interface, it allows you to:
+
+Manage your music library.
+
+Create and organize custom playlists.
+
+Customize your startup introduction and audio.
+
+Prepare USB drives for playback in your car.
+
+Compatibility: Designed and tested with the Pioneer MVH-S100UB.
+
+Built with Python and PySide6, CarMusic OS aims to make managing your in-car music experience simple, organized, and personalized.
