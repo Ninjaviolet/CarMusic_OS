@@ -1,6 +1,6 @@
 # CarMusic OS
 
-Download: CarMusic OS v1.0.0
+Download: [CarMusic OS v1.0.0](https://github.com/Ninjaviolet/CarMusic_OS/releases)
 
 CarMusic OS is a desktop application designed to manage and prepare music for your car.
 
