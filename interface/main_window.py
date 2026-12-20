@@ -17,7 +17,20 @@ from intro.intro_window import IntroWindow
 from settings.settings_window import SettingsWindow
 from playlists.playlist_window import PlaylistWindow
 from music_library.library_window import MusicLibraryWindow
+from pathlib import Path
 
+def get_app_version():
+    if getattr(sys, "frozen", False):
+        app_root = Path(sys.executable).parent
+    else:
+        app_root = Path(__file__).resolve().parent.parent
+
+    version_file = app_root / "VERSION"
+
+    if version_file.exists():
+        return version_file.read_text(encoding="utf-8").strip()
+
+    return "Unknown"
 
 class CarMusicWindow(QMainWindow):
 
@@ -96,7 +109,7 @@ class CarMusicWindow(QMainWindow):
 
         layout.addStretch()
 
-        status = QLabel("SYSTEM READY — CAR MUSIC OS v1.1.0")
+        status = QLabel(f"SYSTEM READY — CAR MUSIC OS {get_app_version()}")
         status.setFont(QFont("Consolas", 9))
         status.setStyleSheet("color: #79549A;")
 
