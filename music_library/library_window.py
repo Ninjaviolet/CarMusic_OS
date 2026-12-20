@@ -25,6 +25,17 @@ from pathlib import Path
 from mutagen import File as MutagenFile
 
 
+class NumericTableWidgetItem(QTableWidgetItem):
+    def __lt__(self, other):
+        left = self.data(Qt.ItemDataRole.UserRole)
+        right = other.data(Qt.ItemDataRole.UserRole)
+
+        if left is not None and right is not None:
+            return int(left) < int(right)
+
+        return super().__lt__(other)
+
+
 class TrackEditorDialog(QDialog):
 
     def __init__(self, file_path, parent=None):
@@ -385,6 +396,24 @@ class MusicLibraryWindow(QMainWindow):
     def refresh_library(self):
         from pathlib import Path
 
+        unreadable_files = []
+
+        def move_unreadable_file(file):
+            quarantine_folder = self.music_folder / "Unreadable_Audio"
+            quarantine_folder.mkdir(parents=True, exist_ok=True)
+
+            destination = quarantine_folder / file.name
+            counter = 1
+
+            while destination.exists():
+                destination = quarantine_folder / f"{file.stem}_{counter}{file.suffix}"
+                counter += 1
+
+            try:
+                file.replace(destination)
+            except OSError:
+                pass
+
         self.music_folder.mkdir(parents=True, exist_ok=True)
         self.table.setRowCount(0)
 
@@ -398,7 +427,18 @@ class MusicLibraryWindow(QMainWindow):
         self.table.setSortingEnabled(False)
 
         for file in files:
-            audio = MutagenFile(file)
+            try:
+                audio = MutagenFile(file)
+
+                if audio is None:
+                    unreadable_files.append(file.name)
+                    move_unreadable_file(file)
+                    continue
+
+            except Exception:
+                unreadable_files.append(file.name)
+                move_unreadable_file(file)
+                continue
 
             title = file.stem
             artist = "Unknown"
@@ -442,7 +482,11 @@ class MusicLibraryWindow(QMainWindow):
             ]
 
             for column, value in enumerate(values):
-                item = QTableWidgetItem(value)
+                if column == 0:
+                    item = NumericTableWidgetItem(value)
+                    item.setData(Qt.ItemDataRole.UserRole, row + 1)
+                else:
+                    item = QTableWidgetItem(value)
 
                 if column == 1:
                     item.setData(Qt.ItemDataRole.UserRole, str(file))
@@ -451,6 +495,14 @@ class MusicLibraryWindow(QMainWindow):
 
         self.track_count.setText(f"{self.table.rowCount()} TRACKS")
         self.table.setSortingEnabled(True)
+
+        if unreadable_files:
+            QMessageBox.warning(
+                self,
+                "Unreadable audio files",
+                "The following audio files could not be read:\n\n"
+                + "\n".join(unreadable_files)
+            )
 
     def edit_music(self):
         row = self.table.currentRow()
