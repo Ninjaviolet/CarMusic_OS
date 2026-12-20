@@ -41,7 +41,7 @@ class TrackEditorDialog(QDialog):
     def __init__(self, file_path, parent=None):
         super().__init__(parent)
 
-        self.file_path = file_path
+        self.file_path = Path(file_path)
 
         self.setWindowTitle("EDIT TRACK")
         self.setFixedSize(450, 300)
