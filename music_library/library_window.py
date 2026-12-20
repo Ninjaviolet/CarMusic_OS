@@ -586,11 +586,11 @@ class MusicLibraryWindow(QMainWindow):
 
     def filter_tracks(self, search_text):
         search_text = search_text.lower().strip()
-        album = self.table.item(row, 3).text().lower()
 
         for row in range(self.table.rowCount()):
             title = self.table.item(row, 1).text().lower()
             artist = self.table.item(row, 2).text().lower()
+            album = self.table.item(row, 3).text().lower()
 
             matches = (
                 search_text in title or
