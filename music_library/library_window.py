@@ -133,6 +133,33 @@ class TrackEditorDialog(QDialog):
             audio.tags["album"] = [self.album_input.text().strip()]
 
             audio.save()
+
+            # Rename file using metadata
+            title = self.title_input.text().strip()
+            artist = self.artist_input.text().strip()
+            album = self.album_input.text().strip()
+
+            new_name = f"{title} - {artist} - {album}"
+
+            # Remove characters that are not allowed in filenames
+            for char in '<>:"/\\|?*':
+                new_name = new_name.replace(char, "")
+
+            new_path = self.file_path.with_name(
+                new_name + self.file_path.suffix
+            )
+
+            # Avoid overwriting an existing file
+            counter = 1
+            while new_path.exists() and new_path != self.file_path:
+                new_path = self.file_path.with_name(
+                    f"{new_name} ({counter}){self.file_path.suffix}"
+                )
+                counter += 1
+
+            self.file_path.rename(new_path)
+            self.file_path = new_path
+
             self.accept()
 
         except Exception as error:
