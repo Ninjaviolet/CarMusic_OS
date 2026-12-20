@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CarMusic OS - fichiers locaux et temporaires
+*.spec
+*.exe
