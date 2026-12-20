@@ -21,7 +21,7 @@ from pathlib import Path
 
 def get_app_version():
     if getattr(sys, "frozen", False):
-        app_root = Path(sys.executable).parent
+        app_root = Path(sys.executable).parent / "_internal"
     else:
         app_root = Path(__file__).resolve().parent.parent
 
