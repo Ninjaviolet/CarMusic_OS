@@ -178,7 +178,12 @@ class MusicLibraryWindow(QMainWindow):
         self.setWindowTitle("CAR MUSIC OS - MUSIC LIBRARY")
         self.resize(1050, 650)
 
-        self.music_folder = Path(__file__).resolve().parents[1] / "Music"
+        if getattr(sys, "frozen", False):
+            app_root = Path(sys.executable).resolve().parent
+        else:
+            app_root = Path(__file__).resolve().parents[1]
+
+        self.music_folder = app_root / "Music"
         self.music_folder.mkdir(parents=True, exist_ok=True)
 
         central = QWidget()

@@ -96,7 +96,7 @@ class CarMusicWindow(QMainWindow):
 
         layout.addStretch()
 
-        status = QLabel("SYSTEM READY — CAR MUSIC OS v1.0")
+        status = QLabel("SYSTEM READY — CAR MUSIC OS v1.1.0")
         status.setFont(QFont("Consolas", 9))
         status.setStyleSheet("color: #79549A;")
 

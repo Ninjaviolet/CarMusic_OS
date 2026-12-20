@@ -3,6 +3,7 @@ import os
 import ctypes
 import shutil
 import hashlib
+import sys
 
 from PySide6.QtWidgets import (
     QMainWindow,
@@ -11,6 +12,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QListWidget,
+    QMessageBox,
 )
 from PySide6.QtGui import QFont
 from PySide6.QtCore import QTimer
@@ -397,8 +399,14 @@ class USBWindow(QMainWindow):
         print("PREPARING USB:", self.selected_usb["drive"])
         
         preparation_date = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
-        history_file = Path(__file__).resolve().parent / "data" / "usb_history.txt"
-        history_file.parent.mkdir(exist_ok=True)
+
+        if getattr(sys, "frozen", False):
+            app_root = Path(sys.executable).resolve().parent
+        else:
+            app_root = Path(__file__).resolve().parents[1]
+
+        history_file = app_root / "usb_manager" / "data" / "usb_history.txt"
+        history_file.parent.mkdir(parents=True, exist_ok=True)
 
         with open(history_file, "a", encoding="utf-8") as file:
             file.write(
@@ -441,7 +449,7 @@ class USBWindow(QMainWindow):
         system_folder.mkdir(exist_ok=True)
 
         intro_source = (
-            Path(__file__).resolve().parents[1]
+            app_root
             / "intro"
             / "audio"
             / "startup_intro.mp3"
@@ -475,7 +483,7 @@ class USBWindow(QMainWindow):
 
         playlist_tracks = []
 
-        for playlist_file in (Path(__file__).resolve().parents[1] / "playlists" / "data").glob("*.txt"):
+        for playlist_file in (app_root / "playlists" / "data").glob("*.txt"):
             try:
                 with open(playlist_file, "r", encoding="utf-8") as file:
                     tracks = [

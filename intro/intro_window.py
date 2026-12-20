@@ -23,6 +23,7 @@ import psutil
 from mutagen.id3 import TXXX
 import shutil
 from pathlib import Path
+import sys
 
 
 class IntroWindow(QMainWindow):
@@ -35,7 +36,13 @@ class IntroWindow(QMainWindow):
 
         self.usb_drive = None
         self.intro_file = None
-        self.audio_folder = Path(__file__).parent / "audio"
+        
+        if getattr(sys, "frozen", False):
+            app_root = Path(sys.executable).resolve().parent
+        else:
+            app_root = Path(__file__).resolve().parents[1]
+
+        self.audio_folder = app_root / "intro" / "audio"
         self.audio_folder.mkdir(parents=True, exist_ok=True)
         self.audio_path = self.audio_folder / "startup_intro.mp3"
         self.saved_message = "Welcome back"

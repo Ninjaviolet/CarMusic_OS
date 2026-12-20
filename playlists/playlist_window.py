@@ -31,11 +31,16 @@ class PlaylistWindow(QMainWindow):
         self.setWindowTitle("CAR MUSIC OS - PLAYLIST MANAGER")
         self.resize(1100, 700)
 
-        self.base_folder = Path(__file__).resolve().parent
+        if getattr(sys, "frozen", False):
+            app_root = Path(sys.executable).resolve().parent
+        else:
+            app_root = Path(__file__).resolve().parents[1]
+
+        self.base_folder = app_root / "playlists"
         self.playlist_folder = self.base_folder / "data"
         self.playlist_folder.mkdir(parents=True, exist_ok=True)
 
-        self.music_folder = self.base_folder.parent / "Music"
+        self.music_folder = app_root / "Music"
 
         self.setStyleSheet("""
             QMainWindow {
