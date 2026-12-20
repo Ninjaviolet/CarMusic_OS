@@ -393,6 +393,23 @@ class MusicLibraryWindow(QMainWindow):
 
         self.refresh_library()
 
+        for file in files:
+            destination = self.music_folder / Path(file).name
+
+            if destination.exists():
+                answer = QMessageBox.question(
+                    self,
+                    "Edit metadata",
+                    f"Do you want to edit the metadata of '{destination.name}'?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.Yes
+                )
+
+                if answer == QMessageBox.StandardButton.Yes:
+                    editor = TrackEditorDialog(destination, self)
+                    if editor.exec() == QDialog.DialogCode.Accepted:
+                        self.refresh_library()
+
     def refresh_library(self):
         from pathlib import Path
 
